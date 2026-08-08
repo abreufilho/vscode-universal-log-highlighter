@@ -1,0 +1,5 @@
+api-1 | 2026-08-08T10:15:30Z INFO Server started
+127.0.0.1 - - [08/Aug/2026:10:15:31 +0000] "GET /api/orders HTTP/1.1" 200 123 "-" "curl/8.0"
+2026-08-08 10:15:32.123 UTC [4321] ERROR: duplicate key value violates unique constraint
+Aug  8 10:15:33 host postgres[321]: WARNING: checkpoint delayed
+request completed status=503 duration=42ms

@@ -1,0 +1,4 @@
+[pc-setup] INFO: Checking dependencies
+[pc-setup] SUCCESS: Dependencies installed
+[pc-setup] WARNING: Optional package unavailable
+[pc-setup] ERROR: Installation failed

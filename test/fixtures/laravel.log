@@ -1,0 +1,5 @@
+[2026-08-08 10:15:30] payments.ERROR: Charge failed {"order_id":42,"retry":false}
+[2026-08-08 10:15:31] local.INFO: SQLSTATE[23000] SELECT * FROM orders WHERE id = 42
+[stacktrace]
+#0 /var/www/html/app/Actions/Charge.php(42): App\Services\PaymentService->charge()
+Exception: App\Exceptions\PaymentException at /var/www/html/app/Services/PaymentService.php:87

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Universal Log Highlighter">
+  <defs>
+    <linearGradient id="frame" x1="32" y1="24" x2="224" y2="232" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="48" fill="#0b1220"/>
+  <rect x="34" y="34" width="188" height="188" rx="28" fill="#111827" stroke="url(#frame)" stroke-width="8"/>
+  <path d="M38 76h180" stroke="#334155" stroke-width="7"/>
+  <circle cx="58" cy="56" r="7" fill="#fb7185"/>
+  <circle cx="80" cy="56" r="7" fill="#fbbf24"/>
+  <circle cx="102" cy="56" r="7" fill="#34d399"/>
+  <rect x="52" y="96" width="10" height="22" rx="5" fill="#38bdf8"/>
+  <rect x="52" y="130" width="10" height="22" rx="5" fill="#fbbf24"/>
+  <rect x="52" y="164" width="10" height="22" rx="5" fill="#fb7185"/>
+  <path d="M78 102h56M78 112h108M78 136h74M78 146h96M78 170h92M78 180h68" fill="none" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/>
+</svg>

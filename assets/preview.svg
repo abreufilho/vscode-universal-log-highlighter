@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Universal Log Highlighter preview">
+  <rect width="1600" height="900" fill="#090f1d"/>
+  <rect x="70" y="60" width="1460" height="780" rx="28" fill="#111827" stroke="#334155" stroke-width="3"/>
+  <rect x="70" y="60" width="1460" height="64" rx="28" fill="#172033"/>
+  <path d="M70 96h1460v28H70z" fill="#172033"/>
+  <circle cx="112" cy="92" r="10" fill="#fb7185"/>
+  <circle cx="146" cy="92" r="10" fill="#fbbf24"/>
+  <circle cx="180" cy="92" r="10" fill="#34d399"/>
+  <text x="800" y="101" text-anchor="middle" fill="#94a3b8" font-family="Inter,system-ui,sans-serif" font-size="22">mixed-runtime.log — Log</text>
+  <rect x="70" y="124" width="98" height="716" fill="#0f172a"/>
+  <g fill="#475569" font-family="JetBrains Mono,monospace" font-size="24" text-anchor="end">
+    <text x="140" y="188">1</text><text x="140" y="246">2</text><text x="140" y="304">3</text>
+    <text x="140" y="362">4</text><text x="140" y="420">5</text><text x="140" y="478">6</text>
+    <text x="140" y="536">7</text><text x="140" y="594">8</text><text x="140" y="652">9</text>
+  </g>
+  <g font-family="JetBrains Mono,monospace" font-size="25">
+    <text x="200" y="188" fill="#64748b">[2026-08-08 10:15:30]</text>
+    <text x="598" y="188" fill="#c084fc"> payments</text><text x="730" y="188" fill="#fb7185">.ERROR:</text>
+    <text x="855" y="188" fill="#e2e8f0"> Charge failed</text><text x="1055" y="188" fill="#38bdf8"> {"order_id":42}</text>
+    <text x="200" y="246" fill="#64748b">2026-08-08 10:15:31,125</text><text x="626" y="246" fill="#fbbf24"> [WARNING]</text>
+    <text x="790" y="246" fill="#c084fc"> api.worker:</text><text x="965" y="246" fill="#e2e8f0"> Retry scheduled</text>
+    <text x="200" y="304" fill="#fb7185">TypeError</text><text x="338" y="304" fill="#e2e8f0">: Cannot read properties of undefined</text>
+    <text x="240" y="362" fill="#94a3b8">at</text><text x="280" y="362" fill="#60a5fa"> processOrder</text>
+    <text x="488" y="362" fill="#e2e8f0"> (</text><text x="522" y="362" fill="#34d399">/srv/app/orders.js</text><text x="802" y="362" fill="#fbbf24">:18:7</text><text x="888" y="362" fill="#e2e8f0">)</text>
+    <text x="200" y="420" fill="#64748b">08-08 10:15:32.123</text><text x="522" y="420" fill="#94a3b8"> 1234 5678</text>
+    <text x="690" y="420" fill="#fb7185"> E</text><text x="725" y="420" fill="#c084fc"> Checkout:</text><text x="875" y="420" fill="#e2e8f0"> Payment failed</text>
+    <text x="200" y="478" fill="#38bdf8">api-1</text><text x="282" y="478" fill="#475569"> | </text>
+    <text x="330" y="478" fill="#64748b">2026-08-08T10:15:33Z</text><text x="690" y="478" fill="#34d399"> INFO</text>
+    <text x="775" y="478" fill="#e2e8f0"> Server started</text>
+    <text x="200" y="536" fill="#38bdf8">GET</text><text x="260" y="536" fill="#34d399"> /api/orders</text>
+    <text x="465" y="536" fill="#a78bfa"> HTTP/1.1</text><text x="620" y="536" fill="#e2e8f0"> status=</text><text x="755" y="536" fill="#fb7185">503</text>
+    <text x="200" y="594" fill="#fbbf24">panic</text><text x="285" y="594" fill="#e2e8f0">: runtime error: index out of range</text>
+    <text x="200" y="652" fill="#c084fc">postgres</text><text x="330" y="652" fill="#e2e8f0">[</text><text x="347" y="652" fill="#60a5fa">321</text>
+    <text x="395" y="652" fill="#e2e8f0">]: </text><text x="445" y="652" fill="#fbbf24">WARNING</text><text x="575" y="652" fill="#e2e8f0">: checkpoint delayed</text>
+  </g>
+  <text x="200" y="770" fill="#f8fafc" font-family="Inter,system-ui,sans-serif" font-size="38" font-weight="700">One grammar. Every runtime.</text>
+  <text x="200" y="810" fill="#94a3b8" font-family="Inter,system-ui,sans-serif" font-size="22">Framework-aware details, without owning the Log language.</text>
+</svg>

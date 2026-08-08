@@ -1,0 +1,4 @@
+Unhandled exception:
+StateError: Checkout failed
+#0      CheckoutService.pay (package:app/checkout.dart:42:9)
+#1      CheckoutController.submit (package:app/controller.dart:18:5)

@@ -1,0 +1,4 @@
+2026/08/08 10:15:30 panic: runtime error: index out of range
+goroutine 18 [running]:
+main.processOrder()
+	/srv/app/main.go:88 +0x12f

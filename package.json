@@ -1,0 +1,78 @@
+{
+  "name": "universal-log-highlighter",
+  "displayName": "Universal Log Highlighter",
+  "description": "Adds framework-agnostic highlighting for structured logs, stack traces, HTTP traffic and common runtime formats.",
+  "version": "1.0.0",
+  "publisher": "abreufilho",
+  "private": true,
+  "license": "MIT",
+  "author": {
+    "name": "Antonio Abreu Filho",
+    "url": "https://abreufilho.com.br"
+  },
+  "icon": "assets/icon.png",
+  "galleryBanner": {
+    "color": "#111827",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/abreufilho/vscode-universal-log-highlighter"
+  },
+  "homepage": "https://github.com/abreufilho/vscode-universal-log-highlighter",
+  "bugs": {
+    "url": "https://github.com/abreufilho/vscode-universal-log-highlighter/issues"
+  },
+  "engines": {
+    "vscode": "^1.125.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "logs",
+    "syntax highlighting",
+    "textmate",
+    "stack trace",
+    "debugging",
+    "monitoring",
+    "laravel",
+    "python",
+    "node",
+    "flutter"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": {
+      "supported": true
+    }
+  },
+  "contributes": {
+    "grammars": [
+      {
+        "scopeName": "text.log.universal.injection",
+        "path": "./syntaxes/log.injection.tmLanguage.json",
+        "injectTo": [
+          "text.log"
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "node --test test/*.test.mjs",
+    "smoke:installed": "node test/smoke-installed.mjs",
+    "qa": "npm run format:check && npm test",
+    "vscode:prepublish": "npm run qa",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.9.2",
+    "prettier": "^3.9.6",
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.3.2"
+  }
+}

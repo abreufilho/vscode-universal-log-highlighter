@@ -1,0 +1,414 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Universal Log Highlighter",
+  "scopeName": "text.log.universal.injection",
+  "injectionSelector": "L:text.log",
+  "patterns": [
+    { "include": "#ansi" },
+    { "include": "#format-prefixes" },
+    { "include": "#stack-traces" },
+    { "include": "#exceptions" },
+    { "include": "#http" },
+    { "include": "#structured-data" },
+    { "include": "#timestamps" },
+    { "include": "#levels" },
+    { "include": "#paths" },
+    { "include": "#sql" }
+  ],
+  "repository": {
+    "ansi": {
+      "patterns": [
+        {
+          "match": "\\x{1B}\\[[0-?]*[ -/]*[@-~]",
+          "name": "constant.character.escape.ansi.log"
+        }
+      ]
+    },
+    "format-prefixes": {
+      "patterns": [
+        {
+          "match": "^(\\[)(\\d{4}-\\d{2}-\\d{2}[ T]\\d{2}:\\d{2}:\\d{2}(?:[.,]\\d+)?)(\\])(\\s+)([A-Za-z_][A-Za-z0-9_.-]*)(?=\\.(?i:TRACE|DEBUG|INFO|NOTICE|SUCCESS|WARNING|WARN|ERROR|CRITICAL|ALERT|EMERGENCY|FATAL|PANIC)\\b)",
+          "captures": {
+            "1": { "name": "punctuation.definition.timestamp.begin.log" },
+            "2": { "name": "constant.other.timestamp.log" },
+            "3": { "name": "punctuation.definition.timestamp.end.log" },
+            "5": { "name": "entity.name.namespace.channel.log" }
+          }
+        },
+        {
+          "begin": "^(\\d{4}-\\d{2}-\\d{2}[ T]\\d{2}:\\d{2}:\\d{2}(?:[.,]\\d+)?)(\\s+)(\\[)",
+          "beginCaptures": {
+            "1": { "name": "constant.other.timestamp.log" },
+            "3": { "name": "punctuation.definition.severity.begin.log" }
+          },
+          "end": "(:)(?=\\s)",
+          "endCaptures": {
+            "1": { "name": "punctuation.separator.key-value.log" }
+          },
+          "name": "meta.log.header.python",
+          "patterns": [
+            { "include": "#levels" },
+            {
+              "match": "(\\])(\\s+)([A-Za-z_][A-Za-z0-9_.-]*)(?=:)",
+              "captures": {
+                "1": { "name": "punctuation.definition.severity.end.log" },
+                "3": { "name": "entity.name.namespace.logger.log" }
+              }
+            }
+          ]
+        },
+        {
+          "match": "^(\\[)([A-Za-z_][A-Za-z0-9_.-]*)(\\])(?=\\s+(?i:TRACE|DEBUG|INFO|NOTICE|SUCCESS|WARNING|WARN|ERROR|CRITICAL|ALERT|EMERGENCY|FATAL|PANIC)\\b)",
+          "captures": {
+            "1": { "name": "punctuation.definition.tag.begin.log" },
+            "2": { "name": "entity.name.tag.program.log" },
+            "3": { "name": "punctuation.definition.tag.end.log" }
+          }
+        },
+        {
+          "match": "\\b([A-Za-z_][A-Za-z0-9_.-]*)(?=\\.(?i:TRACE|DEBUG|INFO|NOTICE|SUCCESS|WARNING|WARN|ERROR|CRITICAL|ALERT|EMERGENCY|FATAL|PANIC)\\b)",
+          "captures": {
+            "1": { "name": "entity.name.namespace.channel.log" }
+          }
+        },
+        {
+          "match": "^(\\d{2}-\\d{2}\\s+\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{3})?)(\\s+)(\\d+)(\\s+)(\\d+)(\\s+)([EAF])(\\s+)([^:]+)(:)",
+          "captures": {
+            "1": { "name": "constant.other.timestamp.log" },
+            "3": { "name": "constant.numeric.process-id.log" },
+            "5": { "name": "constant.numeric.thread-id.log" },
+            "7": { "name": "string.regexp.log.severity.error" },
+            "9": { "name": "entity.name.tag.android.log" },
+            "10": { "name": "punctuation.separator.key-value.log" }
+          }
+        },
+        {
+          "match": "^(\\d{2}-\\d{2}\\s+\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{3})?)(\\s+)(\\d+)(\\s+)(\\d+)(\\s+)(W)(\\s+)([^:]+)(:)",
+          "captures": {
+            "1": { "name": "constant.other.timestamp.log" },
+            "3": { "name": "constant.numeric.process-id.log" },
+            "5": { "name": "constant.numeric.thread-id.log" },
+            "7": { "name": "markup.deleted.log.severity.warning" },
+            "9": { "name": "entity.name.tag.android.log" },
+            "10": { "name": "punctuation.separator.key-value.log" }
+          }
+        },
+        {
+          "match": "^(\\d{2}-\\d{2}\\s+\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{3})?)(\\s+)(\\d+)(\\s+)(\\d+)(\\s+)(I)(\\s+)([^:]+)(:)",
+          "captures": {
+            "1": { "name": "constant.other.timestamp.log" },
+            "3": { "name": "constant.numeric.process-id.log" },
+            "5": { "name": "constant.numeric.thread-id.log" },
+            "7": { "name": "markup.inserted.log.severity.info" },
+            "9": { "name": "entity.name.tag.android.log" },
+            "10": { "name": "punctuation.separator.key-value.log" }
+          }
+        },
+        {
+          "match": "^(\\d{2}-\\d{2}\\s+\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{3})?)(\\s+)(\\d+)(\\s+)(\\d+)(\\s+)([DV])(\\s+)([^:]+)(:)",
+          "captures": {
+            "1": { "name": "constant.other.timestamp.log" },
+            "3": { "name": "constant.numeric.process-id.log" },
+            "5": { "name": "constant.numeric.thread-id.log" },
+            "7": { "name": "markup.changed.log.severity.debug" },
+            "9": { "name": "entity.name.tag.android.log" },
+            "10": { "name": "punctuation.separator.key-value.log" }
+          }
+        },
+        {
+          "match": "^((?:\\d{1,3}\\.){3}\\d{1,3})(\\s+\\S+\\s+\\S+\\s+)(\\[)(\\d{2}/[A-Z][a-z]{2}/\\d{4}:\\d{2}:\\d{2}:\\d{2}\\s+[+-]\\d{4})(\\])",
+          "captures": {
+            "1": { "name": "constant.numeric.ip-address.log" },
+            "3": { "name": "punctuation.definition.timestamp.begin.log" },
+            "4": { "name": "constant.other.timestamp.log" },
+            "5": { "name": "punctuation.definition.timestamp.end.log" }
+          }
+        },
+        {
+          "match": "^(\\d{4}-\\d{2}-\\d{2}[ T]\\d{2}:\\d{2}:\\d{2}(?:[.,]\\d+)?)(?:\\s+(UTC|[A-Z]{2,5}|[+-]\\d{2}:?\\d{2}))?(\\s+)(\\[)(\\d+)(\\])",
+          "captures": {
+            "1": { "name": "constant.other.timestamp.log" },
+            "2": { "name": "constant.other.timezone.log" },
+            "4": { "name": "punctuation.definition.process-id.begin.log" },
+            "5": { "name": "constant.numeric.process-id.log" },
+            "6": { "name": "punctuation.definition.process-id.end.log" }
+          }
+        },
+        {
+          "match": "^([A-Za-z0-9_.-]+(?:-\\d+)?)(\\s+\\|\\s+)",
+          "captures": {
+            "1": { "name": "entity.name.tag.service.log" },
+            "2": { "name": "punctuation.separator.service.log" }
+          }
+        },
+        {
+          "match": "^((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\\s+\\d{1,2}\\s+\\d{2}:\\d{2}:\\d{2})(\\s+)([A-Za-z0-9_.-]+)(\\s+)([A-Za-z0-9_.-]+)(?:\\[(\\d+)\\])?(:)",
+          "captures": {
+            "1": { "name": "constant.other.timestamp.log" },
+            "3": { "name": "entity.name.host.log" },
+            "5": { "name": "entity.name.tag.program.log" },
+            "6": { "name": "constant.numeric.process-id.log" },
+            "7": { "name": "punctuation.separator.key-value.log" }
+          }
+        }
+      ]
+    },
+    "timestamps": {
+      "patterns": [
+        {
+          "match": "(?<!\\d)\\d{4}-\\d{2}-\\d{2}[T ]\\d{2}:\\d{2}:\\d{2}(?:[.,]\\d+)?(?:Z|\\s?(?:UTC|[+-]\\d{2}:?\\d{2}))?",
+          "name": "constant.other.timestamp.log"
+        },
+        {
+          "match": "(?<!\\d)\\d{4}/\\d{2}/\\d{2}\\s+\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?",
+          "name": "constant.other.timestamp.log"
+        },
+        {
+          "match": "(?<!\\d)\\d{2}-\\d{2}\\s+\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{3})?",
+          "name": "constant.other.timestamp.log"
+        },
+        {
+          "match": "\\b\\d{2}/(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/\\d{4}:\\d{2}:\\d{2}:\\d{2}\\s+[+-]\\d{4}\\b",
+          "name": "constant.other.timestamp.log"
+        },
+        {
+          "match": "\\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\\s+\\d{1,2}\\s+\\d{2}:\\d{2}:\\d{2}\\b",
+          "name": "constant.other.timestamp.log"
+        }
+      ]
+    },
+    "levels": {
+      "patterns": [
+        {
+          "match": "(?i:\\b(?:EMERGENCY|FATAL|PANIC|ALERT|CRITICAL|ERROR|ERR|FAILURE|FAIL|SEVERE)\\b)",
+          "name": "string.regexp.log.severity.error"
+        },
+        {
+          "match": "(?i:\\b(?:WARNING|WARN|NOTICE)\\b)",
+          "name": "markup.deleted.log.severity.warning"
+        },
+        {
+          "match": "(?i:\\b(?:SUCCESS|INFO|INFORMATION|HINT|OK)\\b)",
+          "name": "markup.inserted.log.severity.info"
+        },
+        {
+          "match": "(?i:\\b(?:DEBUG|DBG)\\b)",
+          "name": "markup.changed.log.severity.debug"
+        },
+        {
+          "match": "(?i:\\b(?:TRACE|VERBOSE|VRB)\\b)",
+          "name": "comment.log.severity.trace"
+        }
+      ]
+    },
+    "stack-traces": {
+      "patterns": [
+        {
+          "begin": "^(\\s*)(File)(?=\\s+\")",
+          "beginCaptures": {
+            "2": { "name": "keyword.control.stack-frame.python.log" }
+          },
+          "end": "$",
+          "name": "meta.stack-frame.python.log",
+          "patterns": [
+            { "include": "#python-file-location" },
+            { "include": "#paths" },
+            { "include": "#callables" }
+          ]
+        },
+        {
+          "begin": "^(\\s*)(at)(?=\\s+)",
+          "beginCaptures": {
+            "2": { "name": "keyword.control.stack-frame.log" }
+          },
+          "end": "$",
+          "name": "meta.stack-frame.node-java.log",
+          "patterns": [
+            { "include": "#paths" },
+            { "include": "#callables" },
+            { "include": "#exceptions" }
+          ]
+        },
+        {
+          "begin": "^(\\s*)(#\\d+)(?=\\s+)",
+          "beginCaptures": {
+            "2": { "name": "punctuation.definition.stack-frame.log" }
+          },
+          "end": "$",
+          "name": "meta.stack-frame.php-dart.log",
+          "patterns": [
+            { "include": "#paths" },
+            { "include": "#callables" },
+            { "include": "#exceptions" }
+          ]
+        },
+        {
+          "match": "^(goroutine)(\\s+)(\\d+)(\\s+\\[[^\\]]+\\]:)",
+          "captures": {
+            "1": { "name": "keyword.control.stack-trace.go.log" },
+            "3": { "name": "constant.numeric.thread-id.log" },
+            "4": { "name": "meta.stack-frame.go.log" }
+          }
+        },
+        {
+          "match": "^\\s*(Traceback \\(most recent call last\\):|Stack trace:|\\[stacktrace\\]|Caused by:|During handling of the above exception, another exception occurred:)",
+          "name": "keyword.control.stack-trace.log"
+        }
+      ]
+    },
+    "python-file-location": {
+      "patterns": [
+        {
+          "match": "(\")([^\"]+)(\",\\s+line\\s+)(\\d+)",
+          "captures": {
+            "1": { "name": "punctuation.definition.string.begin.log" },
+            "2": { "name": "string.unquoted.path.log" },
+            "3": { "name": "punctuation.separator.location.log" },
+            "4": { "name": "constant.numeric.line-number.log" }
+          }
+        }
+      ]
+    },
+    "callables": {
+      "patterns": [
+        {
+          "match": "\\b[A-Za-z_$][A-Za-z0-9_.$<>-]*(?=\\s*\\()",
+          "name": "entity.name.function.stack-frame.log"
+        }
+      ]
+    },
+    "exceptions": {
+      "patterns": [
+        {
+          "match": "\\b(?:[A-Z][A-Za-z0-9_]*\\\\)+(?:[A-Z][A-Za-z0-9_]*)(?:Exception|Error)?\\b",
+          "name": "entity.name.type.exception.php.log"
+        },
+        {
+          "match": "\\b(?:[A-Z][A-Za-z0-9_.]*(?:Exception|Error|Failure)|Panic)\\b",
+          "name": "entity.name.type.exception.log"
+        },
+        {
+          "match": "(?i:\\bpanic\\b)(?=:)",
+          "name": "string.regexp.log.severity.error"
+        }
+      ]
+    },
+    "http": {
+      "patterns": [
+        {
+          "match": "(\")(?i:(GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS|CONNECT|TRACE))([ \\t]+)(\\S+)([ \\t]+)(HTTP/\\d(?:\\.\\d)?)(\")",
+          "captures": {
+            "1": { "name": "punctuation.definition.string.begin.log" },
+            "2": { "name": "keyword.control.http-method.log" },
+            "4": { "name": "string.unquoted.request-target.log" },
+            "6": { "name": "constant.language.http-version.log" },
+            "7": { "name": "punctuation.definition.string.end.log" }
+          }
+        },
+        {
+          "match": "(?i:\\b(GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS|CONNECT|TRACE))([ \\t]+)(\\S+)([ \\t]+)(HTTP/\\d(?:\\.\\d)?)",
+          "captures": {
+            "1": { "name": "keyword.control.http-method.log" },
+            "3": { "name": "string.unquoted.request-target.log" },
+            "5": { "name": "constant.language.http-version.log" }
+          }
+        },
+        {
+          "match": "(?i:\\b(status|status_code|http_status)\\b)(\\s*[=:]\\s*)([45]\\d{2})\\b",
+          "captures": {
+            "1": { "name": "support.type.property-name.log" },
+            "2": { "name": "punctuation.separator.key-value.log" },
+            "3": { "name": "string.regexp.log.http-status.error" }
+          }
+        },
+        {
+          "match": "(?i:\\b(status|status_code|http_status)\\b)(\\s*[=:]\\s*)(3\\d{2})\\b",
+          "captures": {
+            "1": { "name": "support.type.property-name.log" },
+            "2": { "name": "punctuation.separator.key-value.log" },
+            "3": { "name": "markup.deleted.log.http-status.redirect" }
+          }
+        },
+        {
+          "match": "(?i:\\b(status|status_code|http_status)\\b)(\\s*[=:]\\s*)([12]\\d{2})\\b",
+          "captures": {
+            "1": { "name": "support.type.property-name.log" },
+            "2": { "name": "punctuation.separator.key-value.log" },
+            "3": { "name": "markup.inserted.log.http-status.success" }
+          }
+        }
+      ]
+    },
+    "structured-data": {
+      "patterns": [
+        {
+          "match": "(\"(?:\\\\.|[^\"\\\\])*\")(\\s*)(:)",
+          "captures": {
+            "1": { "name": "support.type.property-name.json.log" },
+            "3": { "name": "punctuation.separator.key-value.json.log" }
+          }
+        },
+        {
+          "match": "\\b([A-Za-z_][A-Za-z0-9_.-]*)(\\s*)(=)",
+          "captures": {
+            "1": { "name": "support.type.property-name.log" },
+            "3": { "name": "punctuation.separator.key-value.log" }
+          }
+        },
+        {
+          "match": "\\b(?i:true|false|null)\\b",
+          "name": "constant.language.log"
+        },
+        {
+          "match": "\\b(?:PID|TID|pid|tid)(\\s*[=:]\\s*)(\\d+)\\b",
+          "captures": {
+            "1": { "name": "punctuation.separator.key-value.log" },
+            "2": { "name": "constant.numeric.process-id.log" }
+          }
+        },
+        {
+          "match": "\\b\\d+(?:\\.\\d+)?(?=\\s*(?:ns|us|µs|ms|s|min)\\b)",
+          "name": "constant.numeric.duration.log"
+        },
+        {
+          "match": "(?<=\\d)(ns|us|µs|ms|s|min)\\b",
+          "name": "storage.type.unit.duration.log"
+        },
+        {
+          "match": "\\b(?:\\d{1,3}\\.){3}\\d{1,3}\\b",
+          "name": "constant.numeric.ip-address.log"
+        }
+      ]
+    },
+    "paths": {
+      "patterns": [
+        {
+          "match": "((?:(?:file|phar):\\/\\/|package:|[A-Za-z]:[\\\\/]|\\/)[^\\s\"'(),]+?)(:)(\\d+)(?:(:)(\\d+))?(?=\\b|\\))",
+          "captures": {
+            "1": { "name": "string.unquoted.path.log" },
+            "2": { "name": "punctuation.separator.location.log" },
+            "3": { "name": "constant.numeric.line-number.log" },
+            "4": { "name": "punctuation.separator.location.log" },
+            "5": { "name": "constant.numeric.column-number.log" }
+          }
+        },
+        {
+          "match": "(?<![A-Za-z0-9_])(?:[A-Za-z]:[\\\\/]|\\/)(?:[A-Za-z0-9_.@+-]+[\\\\/])+[A-Za-z0-9_.@+-]+",
+          "name": "string.unquoted.path.log"
+        },
+        {
+          "match": "\\bpackage:[A-Za-z0-9_.-]+\\/[A-Za-z0-9_./-]+",
+          "name": "string.unquoted.path.package.log"
+        }
+      ]
+    },
+    "sql": {
+      "patterns": [
+        {
+          "match": "(?i:\\b(?:SELECT|INSERT|UPDATE|DELETE|UPSERT|MERGE|FROM|JOIN|WHERE|GROUP\\s+BY|ORDER\\s+BY|HAVING|LIMIT|VALUES|SET|BEGIN|COMMIT|ROLLBACK|SQLSTATE)\\b)",
+          "name": "keyword.other.sql.log"
+        }
+      ]
+    }
+  }
+}

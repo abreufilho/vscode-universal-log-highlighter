@@ -1,0 +1,5 @@
+2026-08-08 10:15:30,125 [WARNING] api.worker: Retry scheduled
+Traceback (most recent call last):
+  File "/srv/app/worker.py", line 42, in run
+    process_order()
+ValueError: invalid order
