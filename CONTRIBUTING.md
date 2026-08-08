@@ -11,12 +11,13 @@ a last resort.
 ```bash
 npm ci
 npm run qa
-npm run package
+./install-local.sh
 ```
 
-There is no build step or executable extension host. The tests load VS Code's
-native `text.log` grammar together with this project's injection grammar,
-tokenize every fixture and assert the resulting scopes.
+The build bundles a small extension host and browser webview. Unit tests cover
+bounded page reads, offsets above 2 GiB, UTF-8 boundaries, path compaction and
+command routing. Grammar tests also load VS Code's native `text.log` grammar
+together with this project's injection grammar and assert emitted scopes.
 
 The default native grammar path is:
 
@@ -35,14 +36,15 @@ Add or update all three:
 2. a representative `test/fixtures/*.log` sample;
 3. a positive scope assertion and, where relevant, a negative case.
 
-Run `npm run qa`. Then run `npm run package` and inspect the generated VSIX
-when changing the manifest, ignores or assets.
+Run `npm run qa`. Then run `./install-local.sh` and inspect the generated VSIX
+when changing the manifest, ignores, viewer or assets.
 
 Commits follow [Conventional Commits](https://www.conventionalcommits.org/).
 Explain in the body why the change is needed, not what the diff already shows.
 
 ## Scope
 
-The extension adds syntax scopes to VS Code's native Log language. A log viewer,
-event parser, filtering interface, telemetry or network access falls outside
-this project's declarative scope.
+The extension adds syntax scopes to VS Code's native Log language and provides a
+local, read-only, paged viewer. Editing remains the responsibility of VS Code's
+normal text editor. Telemetry, network access and rewriting source logs remain
+outside the project scope.

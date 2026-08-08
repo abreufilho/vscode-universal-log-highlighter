@@ -1,8 +1,8 @@
 {
   "name": "universal-log-highlighter",
   "displayName": "Universal Log Highlighter",
-  "description": "Adds framework-agnostic highlighting for structured logs, stack traces, HTTP traffic and common runtime formats.",
-  "version": "1.0.0",
+  "description": "Open logs in a fast paged viewer and highlight structured logs, stack traces, HTTP traffic and common runtime formats.",
+  "version": "1.1.0",
   "publisher": "abreufilho",
   "private": true,
   "license": "MIT",
@@ -27,7 +27,8 @@
     "vscode": "^1.125.0"
   },
   "categories": [
-    "Programming Languages"
+    "Programming Languages",
+    "Visualization"
   ],
   "keywords": [
     "logs",
@@ -39,17 +40,108 @@
     "laravel",
     "python",
     "node",
-    "flutter"
+    "flutter",
+    "large files",
+    "log viewer"
   ],
+  "activationEvents": [
+    "onCustomEditor:universal-log-highlighter.viewer",
+    "onCommand:universalLogHighlighter.openViewer",
+    "onCommand:universalLogHighlighter.openAsText"
+  ],
+  "main": "./extension.js",
   "capabilities": {
     "untrustedWorkspaces": {
       "supported": true
     },
     "virtualWorkspaces": {
-      "supported": true
+      "supported": false,
+      "description": "The optimized viewer requires positioned reads from a local or remote filesystem. The TextMate grammar remains available in the normal text editor."
     }
   },
   "contributes": {
+    "commands": [
+      {
+        "command": "universalLogHighlighter.openViewer",
+        "title": "Logs: Open Optimized Viewer",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "universalLogHighlighter.openAsText",
+        "title": "Logs: Open as Text",
+        "icon": "$(file-code)"
+      }
+    ],
+    "customEditors": [
+      {
+        "viewType": "universal-log-highlighter.viewer",
+        "displayName": "Universal Log Viewer",
+        "selector": [
+          {
+            "filenamePattern": "*.log"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "configuration": {
+      "title": "Universal Log Highlighter",
+      "properties": {
+        "universalLogHighlighter.viewer.openAt": {
+          "type": "string",
+          "default": "end",
+          "enum": [
+            "start",
+            "end"
+          ],
+          "enumDescriptions": [
+            "Open the first page of the log.",
+            "Open the latest page of the log."
+          ],
+          "description": "Page shown when the optimized viewer opens."
+        },
+        "universalLogHighlighter.viewer.pageSizeKB": {
+          "type": "number",
+          "default": 256,
+          "minimum": 64,
+          "maximum": 2048,
+          "description": "Maximum source bytes read for one viewer page."
+        },
+        "universalLogHighlighter.viewer.compactPaths": {
+          "type": "boolean",
+          "default": true,
+          "description": "Shorten long paths visually while preserving their full value and navigation target."
+        },
+        "universalLogHighlighter.viewer.pathTailSegments": {
+          "type": "number",
+          "default": 2,
+          "minimum": 1,
+          "maximum": 6,
+          "description": "Path segments kept after the ellipsis in the optimized viewer."
+        }
+      }
+    },
+    "menus": {
+      "editor/title": [
+        {
+          "command": "universalLogHighlighter.openAsText",
+          "when": "activeCustomEditorId == 'universal-log-highlighter.viewer'",
+          "group": "navigation"
+        },
+        {
+          "command": "universalLogHighlighter.openViewer",
+          "when": "editorLangId == log && resourceScheme == file",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "universalLogHighlighter.openViewer",
+          "when": "resourceExtname == '.log'",
+          "group": "navigation"
+        }
+      ]
+    },
     "grammars": [
       {
         "scopeName": "text.log.universal.injection",
@@ -61,17 +153,26 @@
     ]
   },
   "scripts": {
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "test": "node --test test/*.test.mjs",
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint .",
+    "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\" \"test/**/*.mjs\" \"scripts/*.mjs\" \"*.json\" \"*.md\"",
+    "format:check": "prettier --check \"src/**/*.ts\" \"test/**/*.ts\" \"test/**/*.mjs\" \"scripts/*.mjs\" \"*.json\" \"*.md\"",
+    "test": "esbuild test/*.test.ts --bundle --platform=node --format=cjs --outdir=out/test --external:vscode --log-level=warning && node --test test/*.test.mjs out/test/*.test.js",
     "smoke:installed": "node test/smoke-installed.mjs",
-    "qa": "npm run format:check && npm test",
-    "vscode:prepublish": "npm run qa",
+    "qa": "npm run typecheck && npm run lint && npm run format:check && npm test",
+    "vscode:prepublish": "npm run build && npm run qa",
     "package": "vsce package --no-dependencies"
   },
   "devDependencies": {
+    "@types/node": "^26.1.2",
+    "@types/vscode": "1.125",
     "@vscode/vsce": "^3.9.2",
+    "esbuild": "^0.28.1",
+    "oxlint": "^1.76.0",
+    "oxlint-tsgolint": "^7.0.2001",
     "prettier": "^3.9.6",
+    "typescript": "^7.0.2",
     "vscode-oniguruma": "^2.0.1",
     "vscode-textmate": "^9.3.2"
   }

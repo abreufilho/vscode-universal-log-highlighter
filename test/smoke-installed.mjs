@@ -11,12 +11,20 @@ if (!installedRoot) {
 
 const manifestPath = path.join(installedRoot, 'package.json');
 const injectionPath = path.join(installedRoot, 'syntaxes/log.injection.tmLanguage.json');
+const extensionPath = path.join(installedRoot, 'extension.js');
+const viewerPath = path.join(installedRoot, 'dist/webview/viewer.js');
+const stylesPath = path.join(installedRoot, 'dist/webview/styles.css');
 const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
 
 assert.equal(manifest.name, 'universal-log-highlighter');
-assert.equal(manifest.main, undefined);
+assert.equal(manifest.version, '1.1.0');
+assert.equal(manifest.main, './extension.js');
 assert.equal(manifest.contributes.languages, undefined);
+assert.equal(manifest.contributes.customEditors[0].priority, 'default');
 assert.deepEqual(manifest.contributes.grammars[0].injectTo, ['text.log']);
+assert.ok((await readFile(extensionPath)).length > 0);
+assert.ok((await readFile(viewerPath)).length > 0);
+assert.ok((await readFile(stylesPath)).length > 0);
 
 process.env.UNIVERSAL_LOG_GRAMMAR = injectionPath;
 const { createLogGrammar, tokenizeLines } = await import('./helpers/grammar.mjs');
@@ -39,5 +47,5 @@ for (const expected of [
 }
 
 process.stdout.write(
-  'Installed VSIX grammar loaded with native text.log and emitted all smoke scopes.\n'
+  'Installed VSIX contains the viewer and its grammar emitted all smoke scopes.\n'
 );

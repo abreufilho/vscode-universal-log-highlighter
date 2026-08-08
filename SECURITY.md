@@ -15,10 +15,11 @@ response time commitment.
 
 ## Scope
 
-The extension is declarative: it has no executable entry point, network access,
-settings, telemetry or runtime dependencies. VS Code passes log text directly to
-its TextMate tokenizer.
+The extension has no network access, telemetry or runtime package dependencies.
+Its optimized viewer reads bounded byte ranges from the explicitly opened local
+log, renders text with DOM nodes instead of HTML strings and uses a nonce-based
+content security policy. Source-path navigation happens only after a click.
 
 Reports involving catastrophic regular-expression performance, malformed grammar
-data that destabilizes the editor, unexpected files in the VSIX, or a future
-change that adds executable behavior are in scope.
+data that destabilizes the editor, unbounded file reads, unsafe webview content,
+unexpected files in the VSIX or path-navigation flaws are in scope.
